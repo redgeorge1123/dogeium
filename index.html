@@ -21,71 +21,69 @@ body {
     overflow-x: hidden;
 }
 
-/* SIDEBAR */
+/* TOP NAVIGATION BAR */
 .sidebar {
     position: fixed;
-    left: 0;
-    top: 0;
-    height: 100vh;
-    width: 230px;
-    background: #17171e;
-    border-right: 1px solid #292932;
-    padding: 25px 15px;
-    z-index: 10;
+    top: 12px;
+    left: 18px;
+    width: calc(100% - 36px);
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 12px 24px;
+    background: rgba(25, 25, 33, 0.94);
+    border: 1px solid #393943;
+    border-radius: 20px;
+    z-index: 100;
+    box-shadow: 0 8px 28px #0008, inset 0 1px 0 #ffffff0c;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
-
 .logo {
+    position: absolute;
+    left: 24px;
+    flex: 0 0 auto;
     font-size: 25px;
     font-weight: bold;
     color: #f5bd42;
-    text-align: center;
-    margin-bottom: 40px;
 }
-
-.nav-title {
-    color: #777;
-    font-size: 11px;
-    margin: 20px 12px 12px;
-    letter-spacing: 2px;
-}
-
+.nav-title { display: none; }
 .nav-button {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 8px;
+    flex: 0 0 auto;
+    width: auto;
+    padding: 12px 15px;
+    margin: 0;
     background: transparent;
     color: #aaa;
     border: none;
     border-radius: 9px;
-    text-align: left;
-    font-size: 15px;
-    transition: 0.2s;
+    text-align: center;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: .2s;
 }
-
-.nav-button:hover,
-.nav-button.active {
+.nav-button span { margin-right: 5px; }
+.nav-button:hover, .nav-button.active {
     background: #f5bd42;
     color: #101014;
     font-weight: bold;
     box-shadow: 0 0 15px #f5bd4250;
 }
-
-/* MAIN */
+/* MAIN CONTENT */
 .main {
-    margin-left: 230px;
-    min-height: 100vh;
+    margin-left: 0;
+    margin-top: 76px;
+    min-height: calc(100vh - 76px);
     padding: 30px;
 }
-
 .page {
     display: none;
     width: 100%;
-    min-height: calc(100vh - 60px);
+    min-height: calc(100vh - 136px);
 }
-
-.page.active {
-    display: block;
-}
+.page.active { display: block; }
 
 /* HOME */
 #home {
@@ -266,43 +264,72 @@ body {
     font-size: 16px;
 }
 
-/* GAMES */
+/* IMAGE-ONLY GAME TILES WITH TILT + CENTER TITLE */
 .games-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 22px;
+    perspective: 1000px;
 }
-
 .game-card {
+    position: relative;
+    aspect-ratio: 4 / 3;
     background: #1b1b23;
     border: 1px solid #30303b;
-    border-radius: 12px;
+    border-radius: 13px;
     overflow: hidden;
-    transition: 0.25s;
+    cursor: pointer !important;
+    transform-style: preserve-3d;
+    transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
 }
-
 .game-card:hover {
-    transform: translateY(-5px);
+    transform: perspective(700px) rotateX(7deg) rotateY(-9deg) scale(1.045);
     border-color: #f5bd42;
-    box-shadow: 0 0 20px #f5bd4230;
+    box-shadow: 0 12px 28px #f5bd4240;
+    z-index: 2;
 }
-
 .game-image {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 140px;
+    height: 100%;
     object-fit: cover;
     display: block;
     background: #29232b;
+    transition: transform .3s ease, filter .3s ease;
 }
-
+.game-card:hover .game-image {
+    transform: scale(1.08);
+    filter: brightness(.42);
+}
 .game-info {
-    padding: 13px;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
     text-align: center;
+    background: #10101400;
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
 }
-
+.game-card:hover .game-info { opacity: 1; }
 .game-info h3 {
-    color: white;
-    font-size: 16px;
+    color: #fff;
+    font-size: clamp(14px, 1.4vw, 19px);
+    line-height: 1.25;
+    font-weight: 800;
+    text-shadow: 0 2px 12px #000;
+}
+@media (hover: none) {
+    .game-info {
+        opacity: 1;
+        align-items: flex-end;
+        background: linear-gradient(transparent 45%, #000b);
+    }
+    .game-info h3 { font-size: 13px; }
 }
 
 /* CLOAK */
@@ -638,35 +665,31 @@ body.hide-falling-games #fallingGamesBackground { display: none !important; }
     .browser-frame { height: 520px; }
 }
 
-/* MOBILE */
-@media(max-width: 650px) {
+/* RESPONSIVE TOP BAR */
+@media(max-width: 760px) {
     .sidebar {
-        width: 65px;
-        padding: 20px 7px;
+        top: 8px;
+        left: 10px;
+        width: calc(100% - 20px);
+        min-height: 64px;
+        padding: 9px 12px;
+        border-radius: 17px;
+        gap: 8px;
+        overflow-x: auto;
+        justify-content: center;
     }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    .nav-button {
-        font-size: 0;
-        text-align: center;
-        padding: 14px 5px;
-    }
-
-    .nav-button span {
-        font-size: 20px;
-    }
-
-    .nav-title {
-        display: none;
-    }
-
-    .main {
-        margin-left: 65px;
-        padding: 18px;
-    }
+    .logo { left: 14px; font-size: 20px; }
+    .nav-button { padding: 10px 11px; font-size: 12px; }
+    .nav-button span { margin-right: 3px; }
+    .main { margin-top: 84px; padding: 18px; }
+    .page { min-height: calc(100vh - 104px); }
+    .games-grid { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 13px; }
+}
+@media(max-width: 430px) {
+    .sidebar { gap: 5px; padding-inline: 8px; }
+    .logo { left: 10px; font-size: 17px; }
+    .nav-button { padding: 9px 8px; font-size: 11px; }
+    .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (hover: none) {
@@ -1513,48 +1536,11 @@ function showPage(page, button) {
     button.classList.add('active');
 }
 
-// AUTOMATIC GAME COUNTER + FALLING HOMEPAGE BACKGROUND
+// AUTOMATIC GAME COUNTER
 function updateGameCount() {
     const gameCards = Array.from(document.querySelectorAll('#gamesGrid .game-card'));
-    document.getElementById('gameCount').textContent = gameCards.length;
-
-    // Make clickable copies of every game and distribute them across narrow,
-    // evenly spaced lanes. More lanes and a slower fall keep cards separated.
-    const background = document.getElementById('fallingGamesBackground');
-    if (background) {
-        background.innerHTML = '';
-        const laneCount = window.innerWidth <= 700 ? 5 : 12;
-        const laneIndexes = Array(laneCount).fill(0);
-        const cardsPerLane = Array.from({ length: laneCount }, (_, lane) =>
-            Math.ceil(Math.max(0, gameCards.length - lane) / laneCount)
-        );
-        const fallDuration = 58;
-
-        gameCards.forEach((card, index) => {
-            const clone = card.cloneNode(true);
-            const lane = index % laneCount;
-            const positionInLane = laneIndexes[lane]++;
-            const countInLane = cardsPerLane[lane] || 1;
-
-            clone.classList.add('falling-game-card');
-            clone.setAttribute('role', 'button');
-            clone.setAttribute('tabindex', '0');
-            clone.setAttribute('aria-label', `Play ${clone.querySelector('h3')?.textContent || 'game'}`);
-            clone.style.left = `calc(${(lane + 0.5) * 100 / laneCount}% - ${window.innerWidth <= 700 ? '32px' : '64px'})`;
-            clone.style.animationDelay = `${-(positionInLane / countInLane) * fallDuration}s`;
-            clone.style.animationDuration = `${fallDuration}s`;
-            clone.style.opacity = `${0.38 + (index % 3) * 0.05}`;
-
-            // Keep the original click action and also support keyboard activation.
-            clone.addEventListener('keydown', event => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    clone.click();
-                }
-            });
-            background.appendChild(clone);
-        });
-    }
+    const counter = document.getElementById('gameCount');
+    if (counter) counter.textContent = gameCards.length;
 }
 
 // SEARCH GAMES
