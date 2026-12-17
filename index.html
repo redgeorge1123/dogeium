@@ -1,7 +1,4 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DOGEIUM</title>
@@ -1079,10 +1076,66 @@ button:focus-visible, input:focus-visible {
     }
 }
 
+
+
+
+/* SINGLE INTERACTIVE DOT BACKGROUND */
+#dotRepelBackground {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+body.dots-background #dotRepelBackground { opacity: 1; }
+.main {
+    position: relative;
+    z-index: 1;
+}
+.sidebar {
+    z-index: 100;
+}
+
+/* FALLING IMAGE CURSOR BACKGROUND */
+#cursorImageRain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+body.falling-images-background #cursorImageRain { opacity: 1; }
+.cursor-falling-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 10px;
+    opacity: .88;
+    filter: drop-shadow(0 4px 10px #0009);
+    transform: translate(-50%, -50%);
+    animation: cursorImageFall 2.1s cubic-bezier(.18,.65,.35,1) forwards;
+}
+@keyframes cursorImageFall {
+    0% { transform: translate(-50%, -50%) rotate(-8deg) scale(.72); opacity: 0; }
+    12% { opacity: .9; }
+    100% { transform: translate(calc(-50% + var(--drift, 24px)), 110vh) rotate(var(--spin, 130deg)) scale(.45); opacity: 0; }
+}
+body.falling-images-background #dotRepelBackground { opacity: 0 !important; }
+
 </style>
 </head>
 
-<body>
+<body class="falling-images-background">
+<canvas id="dotRepelBackground" aria-hidden="true" width="1233" height="869" style="width: 986px; height: 695px;"></canvas>
+<div id="cursorImageRain" aria-hidden="true"></div>
 
 <!-- SIDEBAR -->
 <div class="sidebar">
@@ -1091,7 +1144,7 @@ button:focus-visible, input:focus-visible {
 
     <div class="nav-title">MENU</div>
 
-    <button class="nav-button active" onclick="showPage('home',this)">
+    <button class="nav-button" onclick="showPage('home',this)">
         <span>⌂</span> Home
     </button>
 
@@ -1110,8 +1163,7 @@ button:focus-visible, input:focus-visible {
     <button class="nav-button" onclick="showPage('browser',this); renderBrowser()">
         <span>🌐</span> Browser
     </button>
-
-    <button class="nav-button" onclick="showPage('settings',this); loadSettings()">
+<button class="nav-button active" onclick="showPage('settings',this); loadSettings()">
         <span>⚙️</span> Settings
     </button>
 
@@ -1119,8 +1171,7 @@ button:focus-visible, input:focus-visible {
         <span>↗️</span> OPEN ABOUT:BLANK
     </button>
 
-    <button class="fullscreen-button" id="fullscreenButton"
-            type="button" onclick="toggleFullscreen()" aria-label="Enter fullscreen">
+    <button class="fullscreen-button" id="fullscreenButton" type="button" onclick="toggleFullscreen()" aria-label="Enter fullscreen">
         ⛶ FULLSCREEN
     </button>
 
@@ -1130,7 +1181,7 @@ button:focus-visible, input:focus-visible {
 <div class="main">
 
     <!-- HOME PAGE -->
-    <section class="page active" id="home">
+    <section class="page" id="home">
 
         <div id="fallingGamesBackground"></div>
 
@@ -1151,20 +1202,13 @@ button:focus-visible, input:focus-visible {
         <!-- GAME COUNTER -->
         <div class="game-counter">
             🎮 Total Games:
-            <span id="gameCount">0</span>
+            <span id="gameCount">103</span>
         </div>
 
         <!-- SEARCH BAR -->
         <div class="game-search-container">
             <span class="search-icon">⌕</span>
-            <input
-                type="text"
-                id="gameSearch"
-                class="game-search"
-                placeholder="Search games..."
-                autocomplete="off"
-                oninput="searchGames()"
-            >
+            <input type="text" id="gameSearch" class="game-search" placeholder="Search games..." autocomplete="off" oninput="searchGames()">
         </div>
 
         <!-- GAMES GRID -->
@@ -1721,7 +1765,7 @@ button:focus-visible, input:focus-visible {
     </section>
 
 
-    <section class="page" id="chat">
+    <section class="page" id="chat" style="display: none;">
         <h1 class="page-title">DOGEIUM CHAT</h1>
         <div class="chat-status" id="chatStatus">Your personal friend code is ready.</div>
         <div class="chat-layout">
@@ -1741,41 +1785,48 @@ button:focus-visible, input:focus-visible {
                 <h2 id="chatHeading">Your messages</h2>
                 <div class="chat-messages" id="chatMessages"><div class="chat-empty">Add a friend and select them to start chatting.</div></div>
                 <form class="chat-compose" onsubmit="sendChatMessage(event)">
-                    <input class="chat-field" id="chatMessageInput" maxlength="1000" placeholder="Write a message..." autocomplete="off" disabled>
-                    <button class="chat-action" id="sendMessageButton" type="submit" disabled>Send</button>
+                    <input class="chat-field" id="chatMessageInput" maxlength="1000" placeholder="Write a message..." autocomplete="off" disabled="">
+                    <button class="chat-action" id="sendMessageButton" type="submit" disabled="">Send</button>
                 </form>
                 <p class="chat-status">Only people you accept as friends can open a conversation with you.</p>
             </div>
         </div>
     </section>
-
-    <!-- SETTINGS PAGE -->
-    <section class="page" id="settings">
+<!-- SETTINGS PAGE -->
+    <section class="page active" id="settings">
         <h1 class="page-title">SETTINGS</h1>
         <div class="settings-box">
+            <div class="setting-row">
+                <div>
+                    <strong>Background</strong>
+                    <small>Choose the default background, moving dots, or falling game images that appear under your cursor.</small>
+                </div>
+                <select id="settingBackground" onchange="saveSettings()" style="padding:10px 12px;border-radius:8px;background:#1b1b23;color:white;border:1px solid #45454f;max-width:145px;">
+                    <option value="default">Default</option>
+                    <option value="dots">Moving Dots</option>
+                    <option value="fallingImages">Falling Glass</option>
+                </select>
+            </div>
             <div class="setting-row">
                 <div>
                     <strong>Falling Game Cards</strong>
                     <small>Show or hide the animated game cards on the home page.</small>
                 </div>
-                <input class="setting-toggle" type="checkbox" id="settingFallingGames"
-                       onchange="saveSettings()">
+                <input class="setting-toggle" type="checkbox" id="settingFallingGames" onchange="saveSettings()">
             </div>
             <div class="setting-row">
                 <div>
                     <strong>Custom Yellow Cursor</strong>
                     <small>Use the DOGEIUM yellow dot and trailing circle cursor.</small>
                 </div>
-                <input class="setting-toggle" type="checkbox" id="settingCustomCursor"
-                       onchange="saveSettings()">
+                <input class="setting-toggle" type="checkbox" id="settingCustomCursor" onchange="saveSettings()">
             </div>
             <div class="setting-row">
                 <div>
                     <strong>AntiClose/AntiBlock</strong>
                     <small>Show the browser's leave-page confirmation when you try to close or reload this tab.</small>
                 </div>
-                <input class="setting-toggle" type="checkbox" id="settingAntiClose"
-                       onchange="saveSettings()">
+                <input class="setting-toggle" type="checkbox" id="settingAntiClose" onchange="saveSettings()">
             </div>
             <button class="settings-reset" onclick="resetSettings()">Reset Settings</button>
             <p class="note">Your settings are saved in this browser.</p>
@@ -1800,8 +1851,8 @@ button:focus-visible, input:focus-visible {
 </div>
 
 <!-- CUSTOM CURSOR -->
-<div class="cursor-circle" id="cursorCircle"></div>
-<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-circle" id="cursorCircle" style="left: 983px; top: 162px;"></div>
+<div class="cursor-dot" id="cursorDot" style="left: 983px; top: 162px;"></div>
 
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1830,6 +1881,20 @@ function handleAntiClose(event) {
     event.returnValue = "";
 }
 
+// BACKGROUND SELECTION
+function applyBackgroundStyle(style) {
+    document.body.classList.toggle("dots-background", style === "dots");
+    document.body.classList.toggle("falling-images-background", style === "fallingImages");
+}
+
+// Apply the saved choice immediately when the page opens.
+try {
+    const savedBackgroundSettings = JSON.parse(localStorage.getItem("dogeium_settings") || "{}");
+    applyBackgroundStyle(savedBackgroundSettings.backgroundStyle === "dots" ? "dots" : "default");
+} catch (error) {
+    applyBackgroundStyle("default");
+}
+
 // DOGEIUM SETTINGS
 function loadSettings() {
     let settings = {};
@@ -1842,7 +1907,11 @@ function loadSettings() {
     const falling = settings.fallingGames !== false;
     const customCursor = settings.customCursor !== false;
     const antiClose = settings.antiClose === true;
+    const background = ["dots", "fallingImages"].includes(settings.backgroundStyle)
+        ? settings.backgroundStyle : "default";
 
+    document.getElementById("settingBackground").value = background;
+    applyBackgroundStyle(background);
     document.getElementById("settingFallingGames").checked = falling;
     document.getElementById("settingCustomCursor").checked = customCursor;
     document.getElementById("settingAntiClose").checked = antiClose;
@@ -1855,8 +1924,10 @@ function saveSettings() {
     const settings = {
         fallingGames: document.getElementById("settingFallingGames").checked,
         customCursor: document.getElementById("settingCustomCursor").checked,
-        antiClose: document.getElementById("settingAntiClose").checked
+        antiClose: document.getElementById("settingAntiClose").checked,
+        backgroundStyle: document.getElementById("settingBackground").value
     };
+    applyBackgroundStyle(settings.backgroundStyle);
 
     try {
         localStorage.setItem("dogeium_settings", JSON.stringify(settings));
@@ -2447,5 +2518,146 @@ function updateFullscreenButton() {
 document.addEventListener("fullscreenchange", updateFullscreenButton);
 </script>
 
-</body>
-</html>
+<script>
+
+
+
+(() => {
+    const layer = document.getElementById("cursorImageRain");
+    if (!layer) return;
+
+
+    const imageChoices = ["/images/glass.png"];
+    let lastX = -1000, lastY = -1000, lastSpawn = 0;
+    const maxImages = 24;
+
+    window.addEventListener("pointermove", (event) => {
+        const settings = (() => {
+            try { return JSON.parse(localStorage.getItem("dogeium_settings") || "{}"); }
+            catch (e) { return {}; }
+        })();
+        if (settings.backgroundStyle !== "fallingImages") return;
+
+        const now = performance.now();
+        const distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
+        if (distance < 12 || now - lastSpawn < 38) return;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        lastSpawn = now;
+
+        const image = document.createElement("img");
+        image.className = "cursor-falling-image";
+        image.src = imageChoices[Math.floor(Math.random() * imageChoices.length)];
+        image.alt = "";
+        image.draggable = false;
+        image.style.left = event.clientX + "px";
+        image.style.top = event.clientY + "px";
+        image.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
+        image.style.setProperty("--spin", (Math.random() * 300 - 150) + "deg");
+        layer.appendChild(image);
+        while (layer.children.length > maxImages) layer.firstElementChild.remove();
+        image.addEventListener("animationend", () => image.remove(), { once: true });
+    }, { passive: true });
+})();
+
+// ONE INTERACTIVE DOT BACKGROUND: dots gently move away from the pointer.
+(() => {
+    const canvas = document.getElementById("dotRepelBackground");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    const dots = [];
+    const pointer = { x: -1000, y: -1000, active: false };
+    const spacing = 29;
+    const repelRadius = 125;
+    const repelStrength = 3.8;
+    let width = 0, height = 0, dpr = 1, animationFrame = 0;
+
+    function createDots() {
+        dots.length = 0;
+        const cols = Math.ceil(width / spacing) + 1;
+        const rows = Math.ceil(height / spacing) + 1;
+        const offsetX = (width % spacing) / 2;
+        const offsetY = (height % spacing) / 2;
+
+        for (let row = 0; row < rows; row++) {
+            for (let col = 0; col < cols; col++) {
+                const x = offsetX + col * spacing;
+                const y = offsetY + row * spacing;
+                dots.push({
+                    x, y,
+                    homeX: x, homeY: y,
+                    vx: 0, vy: 0,
+                    radius: 1.7 + Math.random() * 0.45
+                });
+            }
+        }
+    }
+
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createDots();
+    }
+
+    function movePointer(event) {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const dot of dots) {
+            let dx = dot.x - pointer.x;
+            let dy = dot.y - pointer.y;
+            const distance = Math.hypot(dx, dy) || 0.001;
+
+            if (pointer.active && distance < repelRadius) {
+                const force = (1 - distance / repelRadius) * repelStrength;
+                dot.vx += (dx / distance) * force;
+                dot.vy += (dy / distance) * force;
+            }
+
+            // Spring the dots back to their original grid positions.
+            dot.vx += (dot.homeX - dot.x) * 0.055;
+            dot.vy += (dot.homeY - dot.y) * 0.055;
+            dot.vx *= 0.82;
+            dot.vy *= 0.82;
+            dot.x += dot.vx;
+            dot.y += dot.vy;
+
+            const displacement = Math.hypot(dot.x - dot.homeX, dot.y - dot.homeY);
+            const glow = Math.min(displacement / 24, 1);
+            ctx.beginPath();
+            ctx.arc(dot.x, dot.y, dot.radius + glow * 0.45, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(245, 189, 66, ${0.38 + glow * 0.5})`;
+            ctx.shadowBlur = glow * 9;
+            ctx.shadowColor = "#f5bd42";
+            ctx.fill();
+        }
+
+        ctx.shadowBlur = 0;
+        animationFrame = requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("pointermove", movePointer, { passive: true });
+    window.addEventListener("pointerleave", () => { pointer.active = false; }, { passive: true });
+
+    resize();
+    cancelAnimationFrame(animationFrame);
+    draw();
+})();
+
+
+</script>
+
+</body></html>
