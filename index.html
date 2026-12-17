@@ -728,6 +728,357 @@ body.hide-falling-games #fallingGamesBackground { display: none !important; }
 .browser-chat-card h2{font-size:36px;color:#f5bd42;margin-bottom:12px}
 @media(max-width:800px){.chat-layout{grid-template-columns:1fr}.chat-messages{height:280px}}
 
+
+
+/* =========================================================
+   DOGEIUM // VISUAL OVERDRIVE
+   A visual-only upgrade: existing page IDs and functionality
+   are intentionally preserved.
+========================================================= */
+:root {
+    --gold: #ffd15c;
+    --gold-hot: #ffb72b;
+    --gold-soft: rgba(255, 209, 92, .18);
+    --panel: rgba(24, 25, 34, .78);
+    --panel-strong: rgba(29, 30, 41, .96);
+    --line: rgba(255, 209, 92, .19);
+    --muted: #9698a8;
+}
+html { scroll-behavior: smooth; }
+body {
+    background:
+      radial-gradient(ellipse at 12% 12%, rgba(245,189,66,.13), transparent 32%),
+      radial-gradient(ellipse at 88% 78%, rgba(116,75,255,.10), transparent 34%),
+      linear-gradient(135deg, #090a0f 0%, #11121a 48%, #0b0c12 100%);
+    background-attachment: fixed;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .20;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+::selection { background: var(--gold); color: #111; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #0c0d12; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--gold), #a96b12);
+    border: 2px solid #0c0d12;
+    border-radius: 20px;
+}
+.sidebar {
+    background: rgba(15, 16, 23, .82);
+    border: 1px solid rgba(255, 209, 92, .22);
+    border-radius: 22px;
+    box-shadow: 0 18px 60px #0009, 0 0 35px rgba(245,189,66,.08),
+                inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter: blur(24px) saturate(145%);
+}
+.logo {
+    color: transparent;
+    background: linear-gradient(115deg, #fff0b3 5%, #ffd15c 45%, #d98719 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    letter-spacing: 2px;
+    text-shadow: 0 0 26px rgba(255,190,55,.20);
+}
+.nav-button {
+    position: relative;
+    border: 1px solid transparent;
+    color: #aeb0bd;
+    font-weight: 700;
+    letter-spacing: .15px;
+    transition: color .22s, background .22s, border-color .22s, transform .22s, box-shadow .22s;
+}
+.nav-button:hover {
+    color: #fff2c6;
+    background: rgba(255,209,92,.09);
+    border-color: rgba(255,209,92,.18);
+    transform: translateY(-2px);
+}
+.nav-button.active {
+    color: #17120a;
+    background: linear-gradient(135deg, #ffe69a, #f5bd42 58%, #e99a24);
+    border-color: #ffe29a;
+    box-shadow: 0 5px 22px rgba(245,189,66,.28), inset 0 1px 0 #fff9;
+}
+.nav-button span { filter: drop-shadow(0 1px 3px #0005); }
+.main { padding-top: 38px; }
+.page { animation: dogePageIn .42s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes dogePageIn {
+    from { opacity: 0; transform: translateY(12px) scale(.995); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#home {
+    min-height: calc(100vh - 125px);
+    border: 1px solid rgba(255,209,92,.10);
+    border-radius: 28px;
+    background: radial-gradient(ellipse at center, rgba(255,196,69,.075), transparent 58%);
+}
+#home h1 {
+    font-size: clamp(64px, 12vw, 142px);
+    letter-spacing: clamp(4px, 1.2vw, 14px);
+    background: linear-gradient(120deg, #fff3c6 5%, #ffd15c 35%, #e99b25 65%, #fff0b0 90%);
+    background-size: 220% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 18px rgba(255,190,55,.28));
+    animation: goldFlow 7s linear infinite, homeFloat 5s ease-in-out infinite;
+}
+@keyframes goldFlow { to { background-position: 220% center; } }
+@keyframes homeFloat { 50% { transform: translateY(-8px); } }
+#home p {
+    color: #c2bcae;
+    font-size: clamp(11px, 1.5vw, 16px);
+    letter-spacing: clamp(3px, .65vw, 8px);
+    text-shadow: 0 0 18px rgba(255,209,92,.28);
+}
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffe09a;
+    font-size: clamp(28px, 4vw, 39px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 25px rgba(245,189,66,.20);
+}
+.page-title::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    max-width: 460px;
+    background: linear-gradient(90deg, rgba(255,209,92,.55), transparent);
+}
+.game-counter {
+    background: linear-gradient(135deg, rgba(255,209,92,.16), rgba(255,255,255,.035));
+    border: 1px solid rgba(255,209,92,.42);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px #0004, inset 0 1px 0 #ffffff12, 0 0 25px #f5bd4214;
+}
+#gameCount { color: #fff4ce; text-shadow: 0 0 14px #ffd15c88; }
+.game-search {
+    background: rgba(20,21,29,.88);
+    border: 1px solid #393a47;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px #0003, inset 0 1px 0 #ffffff08;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.game-search:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(245,189,66,.10), 0 10px 30px #0005;
+    transform: translateY(-1px);
+}
+.games-grid { gap: 20px; }
+.game-card {
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 17px;
+    background: #171821;
+    box-shadow: 0 9px 24px rgba(0,0,0,.28);
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s, box-shadow .28s;
+}
+.game-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(255,255,255,.14), transparent 28%, transparent 72%, rgba(255,209,92,.12));
+    opacity: .55;
+}
+.game-card:hover {
+    transform: perspective(850px) rotateX(5deg) rotateY(-5deg) translateY(-7px) scale(1.035);
+    border-color: rgba(255,209,92,.88);
+    box-shadow: 0 18px 42px rgba(0,0,0,.48), 0 0 26px rgba(245,189,66,.22);
+}
+.game-card:hover .game-image { filter: brightness(.38) saturate(1.15); }
+.game-info h3 {
+    color: #fff1c9;
+    letter-spacing: .35px;
+    text-shadow: 0 3px 18px #000, 0 0 18px rgba(255,209,92,.2);
+}
+.cloak-box, .settings-box, .chat-panel, .chat-main {
+    background: linear-gradient(145deg, rgba(31,32,43,.92), rgba(19,20,28,.94));
+    border: 1px solid rgba(255,209,92,.17);
+    border-radius: 18px;
+    box-shadow: 0 18px 45px #0004, inset 0 1px 0 #ffffff0b;
+}
+.cloak-box h2, .chat-panel h2, .chat-main h2 { color: #ffdc88; }
+.cloak-box input, .chat-field, .browser-address, .browser-search input, .bookmark-input {
+    background: rgba(9,10,15,.78);
+    border: 1px solid #41414d;
+    border-radius: 11px;
+    transition: border-color .2s, box-shadow .2s;
+}
+.cloak-box input:focus, .chat-field:focus, .browser-address:focus,
+.browser-search input:focus, .bookmark-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(245,189,66,.10);
+}
+.cloak-button, .settings-reset, .browser-search button {
+    background: linear-gradient(135deg, #ffe8a7, #f5bd42 55%, #e99a24);
+    box-shadow: 0 7px 20px rgba(245,189,66,.18), inset 0 1px 0 #fff9;
+    transition: transform .2s, box-shadow .2s, filter .2s;
+}
+.cloak-button:hover, .settings-reset:hover, .browser-search button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 26px rgba(245,189,66,.28);
+}
+.reset-button, .chat-secondary {
+    border: 1px solid #454552;
+    border-radius: 9px;
+    transition: background .2s, transform .2s;
+}
+.reset-button:hover, .chat-secondary:hover { background: #484855; transform: translateY(-1px); }
+.setting-row { border-bottom-color: rgba(255,255,255,.08); }
+.setting-row small, .note { color: #a2a3af; }
+.browser-shell {
+    background: rgba(17,18,25,.92);
+    border: 1px solid rgba(255,209,92,.2);
+    border-radius: 18px;
+    box-shadow: 0 20px 55px #0005, inset 0 1px 0 #ffffff0a;
+}
+.browser-tabs { background: rgba(10,11,16,.9); }
+.browser-tab, .browser-new-tab, .bookmark-item {
+    border-radius: 11px;
+    transition: border-color .2s, color .2s, background .2s, transform .2s;
+}
+.browser-tab:hover, .bookmark-item:hover, .browser-new-tab:hover {
+    border-color: var(--gold);
+    color: #ffe6a1;
+    transform: translateY(-1px);
+}
+.browser-tab.active {
+    background: linear-gradient(135deg, rgba(255,209,92,.18), rgba(255,209,92,.06));
+    border-color: rgba(255,209,92,.65);
+    color: #ffdf91;
+}
+.browser-toolbar { background: #15161e; }
+.browser-toolbar button, .browser-add-button {
+    border-radius: 10px;
+    transition: .2s;
+}
+.browser-toolbar button:hover, .browser-add-button:hover {
+    border-color: var(--gold);
+    background: rgba(255,209,92,.12);
+}
+.browser-start h2 {
+    background: linear-gradient(120deg, #fff1bf, #ffd15c, #d98b1e);
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(255,190,55,.22));
+}
+.chat-messages {
+    background: rgba(9,10,15,.72);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+}
+.chat-message { border: 1px solid rgba(255,255,255,.06); border-radius: 13px 13px 13px 4px; }
+.chat-message.mine {
+    background: linear-gradient(135deg, #86601d, #604311);
+    border-color: rgba(255,209,92,.25);
+    border-radius: 13px 13px 4px 13px;
+}
+.chat-action {
+    background: linear-gradient(135deg, #ffe5a0, #f5bd42);
+    border-radius: 9px;
+    transition: transform .2s, filter .2s;
+}
+.chat-action:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.cursor-dot {
+    background: #ffe07a;
+    box-shadow: 0 0 9px #ffd15c, 0 0 22px #f5bd42;
+}
+.cursor-circle {
+    border-color: rgba(255,209,92,.85);
+    box-shadow: 0 0 18px rgba(245,189,66,.24), inset 0 0 10px rgba(245,189,66,.08);
+}
+.falling-game-card {
+    border: 1px solid rgba(255,209,92,.22);
+    border-radius: 12px;
+    overflow: hidden;
+    filter: saturate(.8);
+    transition: filter .2s, opacity .2s;
+}
+.falling-game-card:hover { filter: saturate(1.2); }
+button, .game-card, .bookmark-item { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible {
+    outline: 2px solid #ffe08a;
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+@media (max-width: 760px) {
+    .sidebar {
+        justify-content: flex-start;
+        background: rgba(12,13,19,.94);
+    }
+    .logo { position: sticky; left: 0; z-index: 2; padding-right: 8px; background: rgba(12,13,19,.94); }
+    .nav-button { flex-shrink: 0; }
+    .main { padding-top: 24px; }
+    #home { min-height: calc(100vh - 125px); }
+}
+@media (max-width: 430px) {
+    .sidebar { justify-content: flex-start; }
+    .logo { font-size: 16px; }
+    .nav-button { font-size: 10px; }
+    .game-counter { padding: 10px 13px; font-size: 14px; }
+    .games-grid { gap: 11px; }
+    .game-card { border-radius: 12px; }
+}
+
+
+/* FULLSCREEN TOP-BAR BUTTON */
+.fullscreen-button {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 11px 15px;
+    border: 1px solid rgba(245, 189, 66, .55);
+    border-radius: 11px;
+    background: linear-gradient(135deg, #f5bd42, #d98b18);
+    color: #17120a;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .35px;
+    box-shadow: 0 0 18px rgba(245, 189, 66, .22);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    z-index: 2;
+}
+.fullscreen-button:hover {
+    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 0 25px rgba(245, 189, 66, .48);
+    filter: brightness(1.08);
+}
+@media (max-width: 760px) {
+    .sidebar {
+        justify-content: flex-start;
+        padding-right: 120px;
+        overflow-x: auto;
+    }
+    .fullscreen-button {
+        right: 8px;
+        padding: 10px 9px;
+        font-size: 11px;
+    }
+}
+
 </style>
 </head>
 
@@ -766,6 +1117,11 @@ body.hide-falling-games #fallingGamesBackground { display: none !important; }
 
     <button class="nav-button" onclick="openDogeiumAboutBlank()">
         <span>↗️</span> OPEN ABOUT:BLANK
+    </button>
+
+    <button class="fullscreen-button" id="fullscreenButton"
+            type="button" onclick="toggleFullscreen()" aria-label="Enter fullscreen">
+        ⛶ FULLSCREEN
     </button>
 
 </div>
@@ -2062,6 +2418,33 @@ function openDogeiumAboutBlank() {
         newTab.location.href = 'https://dogeium.vercel.app';
     }
 }
+</script>
+
+
+<script>
+async function toggleFullscreen() {
+    try {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {
+        console.error("Fullscreen could not be changed:", error);
+    }
+}
+
+function updateFullscreenButton() {
+    const button = document.getElementById("fullscreenButton");
+    if (!button) return;
+
+    const isFullscreen = Boolean(document.fullscreenElement);
+    button.innerHTML = isFullscreen ? "⛶ EXIT FULLSCREEN" : "⛶ FULLSCREEN";
+    button.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
+    button.title = isFullscreen ? "Exit fullscreen (Esc)" : "Enter fullscreen";
+}
+
+document.addEventListener("fullscreenchange", updateFullscreenButton);
 </script>
 
 </body>
